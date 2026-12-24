@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Recipe Finder icons</title>
+  </head>
+  <body>
+    <h1>Create Recipe Finder icons</h1>
+    <p>Click each button. Your browser will download the PNG icon.</p>
+
+    <button onclick="createIcon(192)">Download 192×192 icon</button>
+    <button onclick="createIcon(512)">Download 512×512 icon</button>
+    <p id="message"></p>
+
+    <script>
+      async function createIcon(size) {
+        const message = document.getElementById('message');
+
+        try {
+          const response = await fetch('/icons/recipe.svg');
+          if (!response.ok) throw new Error('Could not load recipe.svg');
+
+          const svg = await response.text();
+          const svgBlob = new Blob([svg], { type: 'image/svg+xml' });
+          const imageUrl = URL.createObjectURL(svgBlob);
+          const image = new Image();
+
+          image.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, size, size);
+            URL.revokeObjectURL(imageUrl);
+
+            canvas.toBlob((pngBlob) => {
+              if (!pngBlob) {
+                message.textContent = 'Could not create the PNG. Try again.';
+                return;
+              }
+
+              const downloadUrl = URL.createObjectURL(pngBlob);
+              const link = document.createElement('a');
+              link.href = downloadUrl;
+              link.download = `recipe-${size}.png`;
+              link.click();
+              URL.revokeObjectURL(downloadUrl);
+
+              message.textContent = `Downloaded recipe-${size}.png`;
+            }, 'image/png');
+          };
+
+          image.onerror = () => {
+            URL.revokeObjectURL(imageUrl);
+            message.textContent = 'Could not read recipe.svg.';
+          };
+
+          image.src = imageUrl;
+        } catch {
+          message.textContent =
+            'Could not create the icon. Check that public/icons/recipe.svg exists.';
+        }
+      }
+    </script>
+  </body>
+</html>

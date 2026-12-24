@@ -1,0 +1,138 @@
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 32px 0;
+  font-family: Arial, sans-serif;
+  color: #29251f;
+}
+
+.header {
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  margin-bottom: 8px;
+  color: #a33d24;
+}
+
+.search-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.search-row button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #a33d24;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.search-row button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.message {
+  margin: 20px 0;
+}
+
+.recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.recipe-card {
+  overflow: hidden;
+  border: 1px solid #eadfd6;
+  border-radius: 12px;
+  background: white;
+}
+
+.recipe-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.recipe-card h2 {
+  padding: 0 14px;
+  font-size: 18px;
+}
+
+@media (max-width: 420px) {
+  .search-row {
+    flex-direction: column;
+  }
+}
+.recipe-card button,
+.back-button {
+  margin: 0 14px 14px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #a33d24;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.back-button {
+  margin-left: 0;
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.ingredient-list {
+  padding-left: 24px;
+  line-height: 1.8;
+}
+
+.instructions {
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.favorite-button {
+  margin: 0 14px 14px;
+  padding: 10px 14px;
+  border: 1px solid #a33d24;
+  border-radius: 8px;
+  background: white;
+  color: #a33d24;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.saved-section {
+  margin-top: 36px;
+}
